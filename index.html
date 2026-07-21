@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy birthday kaa babe💖</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ไฟล์ CSS ที่แยกออกมา -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- การ์ดอวยพร -->
+    <div class="card-container">
+        <h2 class="card-title">✨ happy birthday ✨</h2>
+        
+        <!-- รูปการ์ตูนน่ารักๆ -->
+        <div class="character-box" onclick="getWish()">
+            <img id="avatar" src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Felix&backgroundColor=b6e3f4" alt="Cartoon" class="character-img">
+        </div>
+
+        <!-- กล่องคำอวยพร -->
+        <div class="speech-bubble">
+            <p id="wish" class="wish-text">Happy birthday ค่ะที่รัก วันนี้วันของพี่นะ 💕</p>
+        </div>
+
+        <!-- ปุ่มกด -->
+        <button class="btn-magic" onclick="getWish()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> กดอ่านคำอวยพรสิคะ
+        </button>
+    </div>
+
+    <script>
+        // รายการคำอวยพรน่ารักๆ
+        const wishes = [
+            "ขอให้วันนี้เป็นวันที่น่ารัก HBD.นะคะคนเก่ง🌸",
+            "หนูขอให้พี่มีความสุขมากๆเเบบล้นๆเลย 🎁",
+            "ที่ผ่านมาพี่เก่งมากๆพี่เป็นคนเก่งในใจหนูมาโดยตลอดเลยนะ 🧸",
+            "ขอให้พี่หายเหนื่อยกับสิ่งที่ไม่เคยบอกเคยเล่าให้ไครฟังนะคะ ✨",
+            "กอดๆ น้าา ขอให้โลกใบนี้ใจดีกับพี่มากๆ ในทุกๆ วันเลย 💖",
+            "สิ่งใดที่พี่ปรารถนาก็ขอให้มันสมดังปรารถนาทุกอย่าง 🌈",
+            "สุขภาพร่างกายเเข็งเเรง ไม่ปวดหลัง ไม่เจ็บไม่ป่วยง่าย 🌟",
+            "ยิ้มเยอะๆนะคะ หนูรักพี่นะคะ คนเก่งของหนู 🌷"
+        ];
+
+        // รายการรูปการ์ตูนน่ารักๆ
+        const characters = [
+            "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Mimi&backgroundColor=ffd5e5",
+            "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Lucky&backgroundColor=d8f3dc",
+            "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Bubbles&backgroundColor=f0efe6",
+            "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Cookie&backgroundColor=ffdfba",
+            "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Panda&backgroundColor=c7ceea"
+        ];
+
+        let currentWishIndex = -1;
+
+        function getWish() {
+            const wishText = document.getElementById('wish');
+            const avatar = document.getElementById('avatar');
+
+            // สุ่มไม่ให้ซ้ำกับคำเดิม
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * wishes.length);
+            } while (randomIndex === currentWishIndex);
+            currentWishIndex = randomIndex;
+
+            // สุ่มการ์ตูนตัวใหม่
+            const randomChar = characters[Math.floor(Math.random() * characters.length)];
+
+            // จางหายก่อนเปลี่ยนข้อความ (Fade Out)
+            wishText.style.opacity = '0';
+
+            setTimeout(() => {
+                wishText.innerText = wishes[randomIndex];
+                avatar.src = randomChar;
+                wishText.style.opacity = '1'; // ค่อยๆ ปรากฏ (Fade In)
+            }, 200);
+
+            // เอฟเฟกต์พลุกระดาษ (Confetti)
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { y: 0.7 },
+                colors: ['#ff4d6d', '#ff85a1', '#fecfef', '#ffffff']
+            });
+        }
+
+        // ระบบสร้างหัวใจลอยเบื้องหลังอัตโนมัติ
+        function createFloatingHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createFloatingHearts, 500);
+    </script>
+</body>
+</html>
